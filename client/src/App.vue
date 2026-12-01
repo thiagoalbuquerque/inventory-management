@@ -93,7 +93,9 @@ export default {
       try {
         apiTasks.value = await api.getTasks()
       } catch (err) {
-        console.error('Failed to load tasks:', err)
+        // The backend has no /api/tasks route; fall back to the mock tasks from
+        // useAuth instead of logging an error on every page load.
+        apiTasks.value = []
       }
     }
 

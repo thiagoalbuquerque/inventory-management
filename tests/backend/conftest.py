@@ -12,6 +12,15 @@ server_path = Path(__file__).parent.parent.parent / "server"
 sys.path.insert(0, str(server_path))
 
 from main import app
+from mock_data import restock_orders
+
+
+@pytest.fixture(autouse=True)
+def reset_restock_orders():
+    """Submitted restock orders are in-memory module state; clear them so POSTs don't leak between tests."""
+    restock_orders.clear()
+    yield
+    restock_orders.clear()
 
 
 @pytest.fixture
